@@ -17,7 +17,7 @@ def compare(bank, company):
         elif bank[ref] == company[ref]:
             print(f"MATCHED {ref}")
         else:
-            print(f"AMOUNT DIFFERS {ref}")
+            print(f"AMOUNT DIFFERS {ref} bank {bank[ref]}, company {company[ref]}")
 
 
 bank = load_records("bank.csv")
