@@ -8,5 +8,19 @@ def load_records(path):
             records[row["ref"]] = row["amount"]
     return records
 
-print(load_records("bank.csv"))
-print(load_records("company.csv"))
+def compare(bank, company):
+    for ref in sorted(set(bank) | set(company)):
+        if ref not in bank:
+            print(f"MISSING FROM BANK {ref}")
+        elif ref not in company:
+            print(f"MISSING FROM COMPANY {ref}")
+        elif bank[ref] == company[ref]:
+            print(f"MATCHED {ref}")
+        else:
+            print(f"AMOUNT DIFFERS {ref}")
+
+
+bank = load_records("bank.csv")
+company = load_records("company.csv")
+
+compare(bank, company)
