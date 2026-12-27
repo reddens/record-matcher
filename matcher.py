@@ -1,4 +1,5 @@
 import csv
+import sys
 
 def load_records(path):
     records = {}
@@ -19,8 +20,10 @@ def compare(bank, company):
         else:
             print(f"AMOUNT DIFFERS {ref} bank {bank[ref]}, company {company[ref]}")
 
-
-bank = load_records("bank.csv")
-company = load_records("company.csv")
+if len(sys.argv) != 3:
+    print("Usage: python matcher.py bank.csv company.csv")
+    sys.exit(1)
+bank = load_records(sys.argv[1])
+company = load_records(sys.argv[2])
 
 compare(bank, company)
