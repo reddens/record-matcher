@@ -1,3 +1,4 @@
+from decimal import Decimal
 import csv
 import sys
 
@@ -15,7 +16,7 @@ def compare(bank, company):
             print(f"MISSING FROM BANK {ref}")
         elif ref not in company:
             print(f"MISSING FROM COMPANY {ref}")
-        elif bank[ref] == company[ref]:
+        elif Decimal(bank[ref]) == Decimal(company[ref]):
             print(f"MATCHED {ref}")
         else:
             print(f"AMOUNT DIFFERS {ref} bank {bank[ref]}, company {company[ref]}")
